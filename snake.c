@@ -31,7 +31,7 @@ long long CurrentTime() {
 void CheckInput(bool *keyboardStatus) {
     if (_kbhit()) {  // Check if a key has been pressed
         int c = _getch() - 97;  // Read character immediately
-        keyboardStatus[c] = true;
+        if (c >= 0 && c < 26) keyboardStatus[c] = true;  // ignore keys outside a-z
     }
 }
 
@@ -59,7 +59,7 @@ void CheckInput(bool *keyboardStatus) {
     set_nonblocking();  // Set terminal to non-blocking mode
     if (kbhit()) {  // Check if a key has been pressed
         int c = getchar() - 97;  // Read character immediately
-        keyboardStatus[c] = true;
+        if (c >= 0 && c < 26) keyboardStatus[c] = true;  // ignore keys outside a-z
     }
 }
 #endif
@@ -237,11 +237,12 @@ bool KeyPressed(char key) {
 void DrawMap(char *map) {
     for (int i = 0; i < boardSize; i++)
     {
-        char line[16];
+        char line[17];  // 16 cells + null terminator
         for (int j = 0; j < boardSize; j++)
         {
             line[j] = map[i*boardSize + j];
         }
+        line[boardSize] = '\0';
         printf("%s\n", line);
     }
 }
